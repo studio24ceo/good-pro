@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>다음 금융 스타일 - 주식 이슈 검색</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="inner-header">
+            <h1 class="logo">FINANCE</h1>
+            <nav class="gnb">
+                <ul>
+                    <li class="active"><a href="#">홈</a></li>
+                    <li><a href="#">국내</a></li>
+                    <li><a href="#">해외</a></li>
+                    <li><a href="#">뉴스</a></li>
+                    <li><a href="#">투자정보</a></li>
+                    <li><a href="#">MY</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="종목명 또는 종목코드를 입력하세요 (예: 삼성전자)">
+            <button id="searchBtn">검색</button>
+            <div id="searchResults" class="search-results hidden"></div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Stock Detail View (Initially Hidden) -->
+        <section id="stockDetail" class="stock-detail hidden">
+            <div class="stock-header">
+                <div class="stock-title">
+                    <h2 id="detailName">삼성전자</h2>
+                    <span id="detailCode" class="code">005930</span>
+                </div>
+                <div class="stock-price">
+                    <span id="detailPrice" class="price">72,500</span>
+                    <span id="detailChange" class="change up">▲ 500 (+0.69%)</span>
+                </div>
+            </div>
+            <div class="stock-content-grid">
+                <div class="chart-area">
+                    <div class="mock-chart">
+                        <!-- CSS/SVG Mock Chart -->
+                        <div class="chart-line"></div>
+                        <div class="chart-label">실시간 차트 (Mock)</div>
+                    </div>
+                </div>
+                <div class="issue-list">
+                    <h3>관련 주요 이슈</h3>
+                    <ul id="stockIssues">
+                        <!-- Issues will be injected here -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard (Default View) -->
+        <section id="dashboard" class="dashboard">
+            <div class="grid-row">
+                <!-- Top Issues -->
+                <article class="card">
+                    <div class="card-header">
+                        <h3>오늘의 주요 뉴스</h3>
+                        <a href="#" class="more">더보기</a>
+                    </div>
+                    <ul class="news-list" id="topNewsList">
+                        <!-- News items -->
+                    </ul>
+                </article>
+
+                <!-- Top Rising Stocks -->
+                <article class="card">
+                    <div class="card-header">
+                        <h3>급상승 종목</h3>
+                        <span class="refresh-time">14:30 기준</span>
+                    </div>
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>종목명</th>
+                                <th>현재가</th>
+                                <th>등락률</th>
+                            </tr>
+                        </thead>
+                        <tbody id="risingStocksList">
+                            <!-- Stock items -->
+                        </tbody>
+                    </table>
+                </article>
+            </div>
+
+            <!-- Popular Themes -->
+            <div class="grid-row">
+                <article class="card full-width">
+                    <div class="card-header">
+                        <h3>인기 테마</h3>
+                    </div>
+                    <div class="theme-chips" id="popularThemes">
+                        <!-- Themes -->
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="inner-footer">
+            <p>본 사이트는 포트폴리오용으로 제작된 Daum 금융 클론 사이트이며, 실제 투자 권유를 하지 않습니다.</p>
+            <p>Copyright © Mock Corp. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
